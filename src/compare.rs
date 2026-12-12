@@ -197,13 +197,8 @@ impl<'a, T: Compare<'a>> Compare<'a> for Option<T> {
     }
 
     fn value(&self) -> String {
-        match self {
-            None => {
-                assert!(false, "Should not be called");
-                panic!();
-            }
-            Some(v) => v.value(),
-        }
+        // Caller shouldn't call this if the Option is None, so it's fine to unwrap() here
+        self.as_ref().unwrap().value()
     }
 }
 
