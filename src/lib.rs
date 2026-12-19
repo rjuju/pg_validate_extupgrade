@@ -142,7 +142,7 @@ impl<'a> Config {
         }
 
         if self.schema.is_none() || matches.occurrences_of("schema") != 0 {
-            self.schema = matches.value_of("schema").map(|s| String::from(s));
+            self.schema = matches.value_of("schema").map(String::from);
         }
     }
 
@@ -492,7 +492,7 @@ impl App {
     }
 
     fn update_version(&self, client: &mut postgres::Transaction) -> (Guc, Guc) {
-        let guc_ver = String::from(format!("{}--{}", self.from, self.to,));
+        let guc_ver = format!("{}--{}", self.from, self.to);
 
         let guc_pre = Guc::snapshot(client, guc_ver.clone());
 
