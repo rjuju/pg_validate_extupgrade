@@ -259,8 +259,8 @@ impl<'a> SchemaDiff<'a> {
     }
 }
 
-impl<'a> ToString for SchemaDiff<'a> {
-    fn to_string(&self) -> String {
-        self.decode(0)
+impl<'a> std::fmt::Display for SchemaDiff<'a> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {
+        write!(f, "{}", self.decode(0))
     }
 }
