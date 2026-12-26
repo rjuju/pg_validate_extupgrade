@@ -43,11 +43,13 @@ macro_rules! proc_prototype {
     };
 }
 
+pub type FnComp<'a, T> = fn(&'a str, &'a T, &'a T, &mut Vec<SchemaDiff<'a>>);
+
 pub fn compare_map<'a, T>(
     self_map: &'a BTreeMap<String, T>,
     other_map: &'a BTreeMap<String, T>,
     typname: &'static str,
-    fn_comp: Option<fn(&'a str, &'a T, &'a T, &mut Vec<SchemaDiff<'a>>)>,
+    fn_comp: Option<FnComp<'a, T>>,
 ) -> Option<SchemaDiff<'a>> {
     let mut missings: Vec<(DiffSource, Vec<&str>)> = Vec::new();
     let mut diffs = Vec::new();
