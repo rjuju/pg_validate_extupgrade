@@ -252,6 +252,12 @@ pub struct App {
     pre_upgrade_queries: Vec<String>,
 }
 
+impl Default for App {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl App {
     pub fn new() -> Self {
         let _host = match env::var("PGHOST") {
