@@ -1,6 +1,6 @@
 /*----------------------------------------------------------------------------
  * Author: Julien Rouhaud
-     * Copyright: Copyright (c) 2021-2027 : Julien Rouhaud - All rights reserved
+ * Copyright: Copyright (c) 2021-2027 : Julien Rouhaud - All rights reserved
  *---------------------------------------------------------------------------*/
 use diffy::Patch;
 use std::cmp::Ordering;
